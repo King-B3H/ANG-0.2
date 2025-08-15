@@ -1,0 +1,246 @@
+<!DOCTYPE HTML>
+<html>
+    <title>0. 2 Test: A Normal Game</title>
+    <link id="theme" rel="stylesheet" href="css/Themes/Classic.css" type="text/css"/>
+    <link id="theme" rel="stylesheet" href="css/Themes/Main.css" type="text/css"/>
+    <link href='https://fonts.googleapis.com/css?family=Varela Round' rel='stylesheet'>
+    <link rel="icon" href="Images/favicon.ico">
+
+      </audio>
+    <body>
+        <div id="gameScreen">
+            <div id="menuUI" style="text-align: center;">
+                
+                <br>
+                <br>
+                <br>
+                <br>
+                </div>
+            <div id="navBar">
+                <a class="tabButton" id="mainTabButton" onclick="changeTab('mainTab')">Main</a>
+                <a class="tabButton" id="upgradesTabButton" onclick="changeTab('upgradesTab')">Upgrades</a>
+                <a hidden class="tabButton" id="civilizationTabButton" onclick="changeTab('civilizationTab')">Civilization</a>
+                <a class="tabButton" id="settingsTabButton" onclick="changeTab('settingsTab')">Settings</a>
+                <a class="tabButton" id="infoTabButton" onclick="changeTab('infoTab')">Info</a>
+                <a class="tabButton" id="achievementTabButton" onclick="changeTab('achievementTab')">Achievements</a>
+                <a hidden class="tabButton" id="infoTabButton" onclick="startCraft(craftings.bakery)">Craft Bakery</a>
+            </div>
+            <div id="gameMessageText">Game Saved</div>
+
+
+            <div id="mainTab" onload="changeTab('mainTab')">
+                <div id="humanContainer">
+                    <div id="imageDiv"><h2>You have <span id="humanCounter"></span> Hoomans (+<span id="humanGen"></span>/s )</h2><image src="Images/Buildings/Human.png" style="width:px;height:50px;" id="human_image"></image>
+                    </div>
+                </div>
+                </table>
+                <div class="rightMain">
+                <h1>This is a normal game do not worry</h1>
+                <h2>Created by: King_B3H</h2>
+                <h4 style="color:red"><b>NOTE: CHECK INFO TAB FOR SOME INFORMATION </h4></b>
+                <span id="humanReal"></span>
+                <h3 style="color:orange;font-weight: bold;">GO TO SETTINGS THEN FORCE RESET 
+                    <br>TO FIX THE GAME MORE INFO IN INFO TAB!</h3>
+                <h3 style="color:orange;font-weight: bold;">AS OF 3/13 NEW CHANGES CHECK INFO
+                <br></h3>
+                <p>Population Capacity: <span id="popCap"></span></p>
+                <br>
+                <br>
+                <div id="usernameBar" onclick="getUserName()"><span id="userName">A Random Person</span>'s Civilization</div>
+                <br>
+                <button id="shrek" onclick="shrekClicked()" style="background-Image:url('Images/Goofy Images/Yes.png');background-size: cover;width:50px;height:50px;"></button>
+                <br>
+                <div id="bonuses">
+                        <li>House Multi: <span id="bMulti1"></span>x 
+                        <li id="town_multi">Town Multi: <span id="bMulti2"></span>x 
+                        <li id="city_multi">City Multi: <span id="bMulti3"></span>x 
+                        <li id="state_multi">State Multi: <span id="bMulti4"></span>x 
+                        <li id="country_multi">Country Multi: <span id="bMulti5"></span>x 
+                        <li id="continent_multi">Continent Multi: <span id="bMulti6"></span>x 
+                        <li id="planet_multi">Planet Multi: <span id="bMulti7"></span>x <br>
+                        <li>Upgrade Multis: <span id="human_upgrade_multi"></span>x <br>
+                        <li id="civilization_multi">Civilization Multis: <span id="human_civilization_multi"></span>x <br>
+                        <li><b>Total Multi: <span id="totalMulti"></span>x</b></ul>
+                        <br>
+                </div>
+                </div>
+
+
+                <div class="leftMain">
+                    <div id="generationTable">
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div id="upgradesTab">
+                <div id="leftUpgrades">
+                    <table id="upgradesTable">
+                    </table>
+                </div>
+            </div>
+            <div id="civilizationTab">
+                    
+
+                <div id="sideBar">
+                    <div>
+                        <button id="cpMilestonesSubtabButton" class="subtabButton" onclick="changeSubTab('cpMilestonesSubtab')"><h1>Milestones</h1></button>
+                        <br>
+                        <button id="civilizationCraftsSubtabButton" class="subtabButton" onclick="changeSubTab('civilizationCraftsSubtab')"><h1>Crafts</h1></button>
+                        <br>
+                        <button id="breadSubtabButton" class="subtabButton" onclick="changeSubTab('breadSubtab')"><h1>Bread</h1></button>     
+                        <br>
+
+                    </div>
+                </div>
+
+                    <div id="civilizationCraftsSubtab" class="subtab">
+
+                        <table id="resourceColumn">
+                        </table>
+                        <div class="vertical_line_split"></div>
+                        
+                        <table id="aBuildingsColumn">
+                            <table id="aBuildingsColumn">
+                            
+                            </table>
+                        </table>
+                        <div class="vertical_line_split"></div>
+
+                        <br>
+                        <br>
+                    </div>
+
+                    <div id="breadSubtab" class="subtab">
+                            <div class="imageDivCentered"><h2 class="textShadow" id="brownText">Bakery<img src="Images/Icons//Chef.png" width="32" height="auto"/></h2></div>
+                            <h3 id="brownText">Currently Storing: <b><span id="bread"> </span> Bread</h3>
+                            <h3>You have a base heat of <span id="heat">0</span> which is generating <span id="flameGen">0</span>/s Flames</b></b></h3>
+                            <h6><b>TIP:</b> The more flames you have on conversion increases the bread. You need minimum 10 flames to convert.</h6>
+                            <img src="Images/Icons/Bake.png" onclick="createBread()" height="50px" width="auto"/>
+                            <button onclick="heater()">Heater: +.5 base heat   (Testing purposes)</button>
+                            <div id="heatContainer" style="border-radius:5px;background-color:rgb(92, 14, 14);width:10%;height:80%;left:2.5%;position:absolute;border:5px solid rgb(114, 68, 7);top:7.5%;"><div id="heatProgress" style="background-image: linear-gradient(to top right, orange, red, yellow);border-radius:2px;"><span id="heatProgText" style="font-size:1rem;font-weight:bold;color:white">0/0</span></div></div>
+                            <div>
+                            <table id="breadShop" class="centerScreen">
+                            </table>
+                            <p style="font-size:20px;">I love my tasty <a style="text-decoration: none; color:black;cursor:default" target="_blank" href="Images/Goofy Images/Doge_Bread.png">bread</a></p>
+                        </div>
+                    </div>
+                    
+                    <div id="cpMilestonesSubtab">
+                        <h1><span id="cpMilestone"></span> Civilization Milestones</h1>
+                        <br>
+                       <div class="imageDivCentered"><h1 id="yellowText" class="textShadow"><span id="cp"></span></h2></div>
+                       <h3><span id="cpGeneration"></span></h3>
+                       <h5 style="color:red" ><span id="cGenStopped"><span></h5>
+                       <h5><i>Based off OoMs of Hoomans past 2</i></h5>
+
+                    <br>
+                        <table id="cMilestoneTable" class="centerScreen">
+                        </table>
+                    </div>
+
+                     
+
+            </div>
+
+
+            <div id="infoTab" style="font-size: 70%;">
+                <div id="rightInfo">
+                    <h1 id="versionDisplay">Version: 0.2: Toileterate</h1>
+                    <h2 id="versionDisplay">Place: <span id="place"></span></h2>
+                    <h2>Created by: King_B3H</h2>
+                    <h3>Enjoy!</h3>
+                    <h3>NOTES BELOW! </h3>
+                    <button onclick="window.open('changelog.html')">TESTER INFORMATION AND CHANGELOG</button>
+                        </div>
+<br>
+                <div id="helpMenu" class="centerScreen">
+                    <h2>The Help Menu</h2>
+                    <div id="helpButtonArr">
+                        <button onclick="changeText(1)" id="helpButton1" class="helpButton">Intro</button>
+                        <button onclick="changeText(2)" id="helpButton2" class="helpButton">Upgrades</button>
+                        <button onclick="changeText(3)" id="helpButton3" class="helpButton">Settings</button>
+                        <button onclick="changeText(4)" id="helpButton4" class="helpButton">Achievements</button>
+                        <button onclick="changeText(5)" id="helpButton5" class="helpButton">Civilization</button>
+                        <button onclick="changeText(6)" id="helpButton6" class="helpButton">Bread Shop</button>
+                    </div>
+                    <div style="height:fit-content;max-width:400px;width:inherit;"><p id="helpText">This is the help menu, you can click the tabs above to see some help and general info about your progression.</p>
+                </div>
+                <!--<div style="color:crimson;background-color:rgb(95, 3, 22);align-content:center;justify-content:center;text-align:center;height:fit-content;">
+                    <h1 style="font-size:32px;">The Asteroid  <img src="Images/Currencies/Asteroid.png" height="60" width="60"/></h1>
+                    <h4>You have finished the end of this update.<br> The asteroid calls for you. <br>Whether you choose to accept it or not is your choice. <br><b style="font-size: 30px;">Beware.</b></h4>
+                    <button id="asteroidButton">Asteroid</button>
+                </div>-->
+            </div>
+
+            <div id="keybinds">
+                <h3>Keybinds:</h3>
+                <p>1-6: Respective Menu Tabs</p>
+                <p>s: Save Game</p>
+                <p>r: Reset Game</p>
+                <b>TESTING KEYBINDS</b>
+                <p>q: Input for hooman amount, limit around 1.78e308 before breaking.</p>
+                <p>Add/Subt buttons on civ milestones to get input for civ points</p>
+
+            </div>
+            </div>
+
+            <div id="settingsTab">
+                <div id="rightSettings">
+                <h1>Settings</h1>
+                <p style="font-weight:bold;">You have been playing for: <p>
+                <span id="dayDisplay"></span>
+                <span id="hourDisplay"></span>
+                <span id="minuteDisplay"></span>
+                <span id="secondDisplay"></span>
+                    
+
+                    <div id="mainSettings">
+                        <div>
+                            <table class="settingsTable">
+                                <tr class="settingsRow1">
+                                    <td><button onclick="saveGame()" class="setting"><b>Save Game</button><br></td>
+                                    <td><button onclick="resetGame()" class="setting" id="resetButton"><b>Reset Progress</button><br></td>
+                                </tr>
+                                <tr class="settingsRow2">
+                                    <td><button onclick="return settings.toggle(1)" id="setting1" class = "setting"><b>Hide Bought Upgrades</b><br><span id="setting1Text" style="font-weight:bold;">Off</span></button></td>
+                                    <td><button onclick="return settings.toggle(2)" id="setting2" class = "setting"><b>Hide Completed Milestones <br><span id="setting2Text" style="font-weight:bold;">Off</span></button></td>
+                                    <td><button onclick="return settings.toggle(3)" id="setting3" class = "setting"><b>Notation Style</b><br><span id="setting3Text" style="font-weight:bold;">Standard</span></button></td>
+                                    <td><button onclick="forceReset()" style="background-color: red;"><b>FORCE RESET</b><br></button></td>
+                                    <td><button onclick="window.open('save.txt')" id="setting6" class = "setting"><b>Open Save txt</b><br></button></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            <div id="achievementTab" style="font-size: 70%;">
+                <h1>Achievements</h1>
+                <h3>Idk wha the sigma i'm doing help. i prob should've disabled this tab but oh well</h3>
+                <table class="centerScreen">
+                    <tr id="achListRow1"></tr>
+                    <tr id="achListRow2"></tr>
+                    <div id="achievementTooltip">
+                        <span id="achTooltipText">1238479</span>
+                    </div>
+                </table>
+        </div>
+        
+        <div id="loadScreen">
+            <img src="Images/Icons/Title.png" height="100%" width="auto"/>
+            <h1 id="gameTitle">A NORMAL GAME</h1>
+            <button id="playButton" onclick="startGame()">Play</button>
+            <button id="creditButton" onclick="openCredits()">Credits</button>
+        </div>
+     </body>
+    
+</html>
+
+<script src="js/main.js"></script>
+<script src="js/upgrades.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/civilization.js"></script>
+<script src="js/misc.js"></script>
+<script src="js/init.js"></script>

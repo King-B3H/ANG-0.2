@@ -1,0 +1,669 @@
+body{
+    display:flex;
+    font-family:'Varela Round';
+    cursor:default;
+    text-decoration: none;
+    -webkit-user-drag: none;
+    width: 1005;
+    overflow: hidden;
+    height:100%;
+    user-select:none;
+}
+img{
+    -webkit-user-drag: none;
+}
+#loadScreen{
+    visibility: hidden;
+    display:flex;
+    align-content: center;
+    justify-content: center;
+}
+#gameTitle{
+    text-shadow: rgb(21, 95, 191) 2px 0 10px;
+    font-size: 60px;
+}
+#gameScreen{
+    display:flex;
+    visibility: visible;
+
+    width: 100%;
+    height:100%;
+}
+#playButton{
+    width:200px;
+    height:70px;
+    font-size: 30px;
+    border:4px solid black;
+    border-radius: 6px;
+    transition: 0.6s;
+    background-color: red;
+    position: absolute;
+    top:0%;
+}
+#playButton:hover{
+    animation: rotation 2s infinite;
+    transform:scale(1.4);
+}
+#creditButton{
+    width:200px;
+    height:70px;
+    font-size: 30px;
+    border:4px solid black;
+    border-radius: 6px;
+    transition: 0.6s;
+    background-color: yellow;
+    position: absolute;
+    bottom:0%;
+}
+#creditButton:hover{
+    animation: rotation 2s infinite;
+    transform:scale(1.4);
+}
+@keyframes rotation{
+    from{
+        rotate:0deg
+    }
+    50%{
+        rotate:5deg
+    }
+    to{
+        rotate:0deg
+    }
+}
+audio{
+    z-index: 10000;
+}
+@keyframes shrekUp{
+    0%{
+        bottom:10%;
+        left:0%
+    }
+    25%{
+        bottom:15%
+    }
+    50%{
+        bottom:20%;
+        transform: rotateX(160deg);
+        left: 50%;
+    }
+    75%{
+        bottom:15%
+    }
+    100%{
+        bottom:10%;
+        left:100%;
+    }
+}
+@keyframes msgSlideIn{
+    0%{
+        right:-50%;
+    }
+    100%{
+        right:0%;
+        animation-play-state: paused;
+    }
+}
+@keyframes messageAlert{
+    0%{
+        opacity:1;
+    }
+    50%{
+        opacity:0.5
+    }
+    100%{
+        opacity:0;
+        animation-play-state: paused;
+    }
+}
+#shrek{
+    position: absolute;
+    bottom:10%;
+    animation: shrekUp 10s infinite;
+}
+#menuUI{
+    display:block;
+    position:absolute;
+    bottom:0%;
+    text-align:center;
+    width:100%;
+    left:0%;
+}
+.breadBuyable{
+    background-image: url('../../Images/Textures/Fireplace.png');
+    color:white;
+    border:3px inline rgb(0, 0, 0);
+    height:125px;
+    width:150px;
+    background-size:cover;
+    font-size:0.55rem;
+    font-weight: bold;
+    background-position: center;
+}
+#navBar{
+    bottom:0%;
+    position:absolute;
+    width:100%;
+    left:0%;
+    text-align: center;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    align-content:center;
+    vertical-align: center;
+    height:10%;
+    word-spacing:4rem; 
+    background-image: linear-gradient(to top right, gray, rgb(172, 172, 172), gray);
+    user-select: none;
+    text-decoration: none;
+}
+.tabButton{
+    font-family: Impact, Haettenschweiler, "Franklin Gothic Bold", Charcoal, "Helvetica Inserat", "Bitstream Vera Sans Bold", "Arial Black", "sans serif";
+    user-select:none;
+    font-size:4vh;
+    text-decoration: none;
+    height:fit-content;
+    width:20%;
+    text-align: center;
+    height:50px;
+    line-height: 50px;
+}
+.tabButton:hover{
+    filter:brightness(90%);
+}
+#mainTab{
+    position: absolute;
+    top:0%;
+    left:0%;
+    display:flex;
+    visibility: visible;
+    width: 100%;
+    height:90%;
+}
+#humanContainer{
+    position: absolute;
+    bottom:15%;
+}
+.centerScreen{
+    margin-right: auto;
+    margin-top: auto;
+    margin-bottom: auto;
+    margin-left: auto;
+    overflow:scroll;
+
+}
+#upgradesTab{
+    position: absolute;
+    top:0%;
+    left:0%;
+    visibility: hidden;
+    display:block;
+    width: 100%;
+    height:90%;
+}
+#infoTab{
+    position: absolute;
+    top:0%;
+    left:0%;
+    visibility: hidden;
+    display:flex;
+    width: 100%;
+    height:90%;
+}
+#settingsTab{
+    position: absolute;
+    top:0%;
+    left:0%;
+    display:flex;
+    visibility: hidden;
+    width: 100%;
+    height:90%;
+}
+#civilizationTab{
+    position: absolute;
+    top:0%;
+    left:0%;
+    visibility: hidden;
+    display:flex;
+    width: 100%;
+    height:90%;
+}
+.achievement{
+    display:block;
+    width:100px;
+    background-color: transparent;
+    height:100px;
+    
+}
+.achievement:hover{
+    animation: rotation 3.4s infinite;
+}
+.achievement:active{
+    animation: rotation 3.4s infinite;
+
+    transition:0.2s;
+    filter:brightness(120%);
+    transform: scale(1.2);
+}
+#achievementTooltip{
+    position:absolute;
+    bottom:25%;
+    align-self: center;
+    opacity:0.9;
+    width:100px;
+    max-width: 100px;
+    text-align: center;
+    height:fit-content;
+    font-size:small;
+    background-color: black;
+    color:white;
+    border-radius:3px;
+    font-weight:700;
+    visibility:hidden;
+}
+#achievementTab{
+    position: absolute;
+    top:0%;
+    left:0%;
+    display:block;
+    visibility: hidden;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    width: 100%;
+    height:90%;
+}
+#rightCivilization{
+    position:absolute;
+    top:0%;
+    right:0%;
+    width:60%;
+    height:70%;
+    text-align:center;
+}
+
+#leftCivilization{
+    display:auto;
+}
+
+.subtab{
+    display:none;
+    position:absolute;
+    justify-content: center;
+    text-align:center;
+    align-content: center;
+    height: 100%;
+    width:100%;
+}
+#craftChart{
+    overflow:scroll;
+    margin-bottom:none;
+    margin-top:none;
+    margin-right:auto;
+    margin-left:auto;
+    text-align: center;
+    height:60%;
+}
+.resource{
+    height: 15vh;
+    width:10vw;
+    border:5px rgb(93, 92, 92) solid;
+    border-radius: 5%;
+    z-index: inherit;
+    font-size: small;
+    text-align:center;
+    filter:brightness(90%);
+    background-color: rgb(154, 154, 154);
+    color:black;
+}
+.job{
+    border:5px rgb(93, 92, 92) solid;
+    border-radius: 5%;
+    height: 15em;
+    width: 18em;
+    font-size: small;
+    filter:brightness(90%);
+    background-color: rgb(154, 154, 154);
+    color:black;
+}
+.advancedBuilding{
+    border:5px rgb(93, 92, 92) solid;
+    border-radius: 5%;
+    height: 15em;
+    width: 18em;
+    font-size: 0.75rem;
+    filter:brightness(90%);
+    background-color: rgb(154, 154, 154);
+    color:black;
+    display:block;
+    border-collapse: collapse;
+}
+.advancedBuilding.bought{
+    background-color: green;
+}
+#aBuildingsColumn{
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    color:white;
+    align-content: center;
+}
+.vertical_line_split{
+    width: 5vw;
+}
+#cpMilestonesSubtab{
+    user-select:none;
+    overflow:scroll;
+    height:100%;
+    text-align:center;
+    justify-content:center;
+    scrollbar-color: black;
+    color:black;
+    font-size: small;
+    position:absolute;
+    width:100%;
+}
+#cpMilestonesSubtab::-webkit-scrollbar{
+    display:none;
+}
+.cpMilestone{
+    border:9px solid black;
+    border-radius:8px;
+    color:white;
+    width:300px;
+    height:200px;
+    background: rgb(138, 138, 255);
+}
+.cpMilestone.unlocked{
+    background: rgb(9, 186, 24);
+}
+.subtabButton{
+    display:block;
+    width:inherit;
+    position: absolute;
+    height:10%;
+    text-align: center;
+    background:none;
+    border:1px solid black;
+    font-size: 0.5rem;
+    font-weight: 700;
+    right:0%;
+    z-index: 100;
+}
+
+#sideBar{
+    /*display:block;
+    position:absolute;
+    right:0%;
+    top:0%;
+    height: auto;
+    width:10%;
+    text-align:center;*/
+    
+
+    scrollbar-color: black;
+    color:black;
+    font-weight:bold;
+    text-align:center;
+    overflow:scroll;
+    display: block;
+    height:60vh;
+    width:200px;
+    line-height: 50px;
+    background-color: none;
+    position:absolute;
+    right:0%;
+    top:0%;
+}
+
+.leftMain{
+    display:auto;
+    position:absolute;
+    right:0px;
+    top:0px;
+    text-align:center;
+}
+
+.building{
+    width:100%;
+    border:10px groove;
+    height: 2em;
+    filter:brightness(90%)
+}
+.building:hover{
+    filter:brightness(100%)
+}
+.building:active{
+    filter:brightness(80%)
+}
+
+#leftUpgrades{
+    display:auto;
+    position:absolute;
+    justify-content:center;
+    user-select:none;
+    overflow:none;
+    height:480px;
+    width:95%;
+}
+#upgradesTable{
+    display: block;
+    position:auto;
+}
+.upgrade{
+    color:rgb(11, 5, 5);
+    background-color:gray;
+    font-size:15px;
+    height:170px;
+    border-radius:10px;
+    margin:5px;
+    width:170px;
+}
+
+.boughtUpgrade{
+    background-color:rgb(70, 182, 18);
+}
+
+.upgrade:hover{
+    filter:brightness(70%);
+}
+
+.setting{
+    font-size:13px;
+    height:120px;
+    border-radius:12px;
+    margin:5px;
+    width:150px;
+}
+
+#mainSettings{
+    display:auto;
+    position:absolute;
+    justify-content:center;
+    user-select:none;
+    overflow:none;
+    height:auto;
+    width:95%;
+}
+.settingsTable{
+    display:block;
+    position:auto
+}
+.setting:hover{
+    filter:brightness(85%);
+}
+.setting:active{
+    filter:brightness(60%);
+}
+
+.rightMain{
+    display:auto;
+}
+#gameProgressButtons{
+    display:auto;
+    position:auto;
+}
+
+#bonuses{
+    display:block;
+    position:absolute;
+    top:25%;
+    left:35%;
+}
+#generationTable{
+    scrollbar-color: black;
+    color:black;
+    font-weight:bold;
+    display:flex;
+    text-align:center;
+    user-select:none;
+    overflow:scroll;
+    display: block;
+    height:60vh;
+    width:30vw;
+    border: 10px solid black;
+    background-color: black;
+}
+#usernameBar{
+    user-select:none;
+    height:auto;
+    font-size:40px;
+    position: absolute;
+    bottom:5%;
+    margin: 10px 0px 10px 10px;
+    padding:10px 10px 10px 10px;
+    right:50%;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    align-content:center;
+    color:snow;
+    text-shadow: rgb(100, 99, 99) 2px 0 10px;
+    background-image: linear-gradient(to bottom right, transparent, hsl(200deg, 50%, 50%), transparent, hsl(200deg, 50%, 50%), transparent);
+    vertical-align: center;
+}
+#usernameBar:hover{
+    filter:brightness(85%);
+}
+#gameMessageText{
+    position:absolute;
+    bottom:10%;
+    right:0%;
+    z-index: 100;
+    width: 15%;
+    justify-content: center;
+    text-align: center;
+    align-content: center;
+    opacity: 0;
+    font-size: auto;
+    min-height: 5%;
+    height: fit-content;
+    font-weight:800;
+    background-color: rgb(95, 95, 203);
+}
+#saveButton{
+    user-select:none;
+    border:5px solid black;
+    border-radius:10px;
+    height:60px;
+    width:150px;
+    font-size:18px;
+    font-weight:700;
+    color:white;
+}
+#resetButton{
+    user-select:none;
+    border-radius:10px;
+    font-weight:700;
+    font-size:20px;
+}
+#resetButton:hover{
+    filter:brightness(85%);
+}
+#saveButton:hover{
+    filter:brightness(85%);
+}
+#keybinds{
+    text-align: center;
+    position: absolute;
+    bottom:10%;
+}
+#versionDisplay{
+    opacity:0.7;
+    color:rgb(118, 43, 11);
+
+}
+#versionDisplay:hover{
+    color:rgb(118, 43, 11);
+    opacity:0.9;
+}
+.upgradeDesc{
+    font-size:12px;
+    font-weight:550;
+}
+.helpButton{
+    width:fit-content;
+    height:40px;
+    border:3px solid black;
+    background-color:yellow;
+    border-radius:3px;
+    color:rgb(138, 104, 29);
+    font-weight:600;
+    text-decoration: none;
+}
+.helpButton:hover{/*Simple effects*/
+    transform:scale(1.3);
+}
+#helpMenu{
+    background-color:black;
+    color:yellow;
+    text-align:center;
+    border-radius:5px;
+    border:5px solid yellow;
+    display:auto;
+    word-spacing: 1px;
+    line-height:20px;
+    text-decoration: none;
+    width:400px;
+    position: absolute;
+    top:50%;
+    right:20%;
+    z-index: 1000;
+}
+#helpButtonArr{
+    overflow:auto;
+    white-space:nowrap;
+    text-decoration: none;
+    width:initial;
+}
+#helpButtonArr::-webkit-scrollbar{
+    display:none;
+}
+.helpButton{
+    text-decoration: none;
+
+}
+#imageDiv{
+    display:flex;
+    width:100%;
+}
+.imageDivCentered{
+    display:flex;
+    width:100%;
+    justify-content: center;
+}
+.textShadow{
+    display:flex;
+    align-items: center;
+    font-weight: bold;
+}
+#blueText{
+    text-shadow: rgb(21, 95, 191) 2px 0 10px;
+}
+#brownText{
+    text-shadow: rgb(87, 39, 39) 2px 0 10px;
+}
+#yellowText{
+    text-shadow: rgb(171, 138, 27) 2px 0 10px;
+}

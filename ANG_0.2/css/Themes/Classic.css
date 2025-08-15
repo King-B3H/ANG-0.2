@@ -1,0 +1,42 @@
+body{
+    background-color:aquamarine;
+}
+#civilizationBar{
+    height:inherit;
+    background-image:linear-gradient(to right, red, crimson, red);
+}
+#upgradesTab{
+    background-image: blue;
+}
+#infoTab{
+    display:none;
+}
+#settingsTab{
+    display:none;
+}
+#civilizationTab{
+    display:block;
+}
+.building{
+    color:white;
+    background-color:rgb(148, 131, 131);
+}
+.upgrade{
+    color:rgb(11, 5, 5);
+    background-color:gray;
+}
+.boughtUpgrade{
+    background-color:rgb(70, 182, 18);
+}
+
+.setting{
+    color:rgb(255, 255, 255);
+    background-color:rgb(35, 13, 97);
+    border: 5px solid blue;
+}
+
+#resetButton{
+    border:5px solid black;
+    color:#da5858;
+    background-image:linear-gradient(to top left, rgb(122, 42, 42), rgb(87, 13, 3));
+}
